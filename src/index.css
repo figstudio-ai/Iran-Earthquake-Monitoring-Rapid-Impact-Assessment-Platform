@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f1f5f9;
+    --border-hairline: #dce5eb;
+    --ink-primary: #0f172a;
+    --ink-secondary: #475569;
+    --accent-seismic: #1f7a82;
+    --accent-seismic-hover: #176067;
+  }
+
+  .dark {
+    --bg-canvas: #0b131e;
+    --bg-surface: #111c2b;
+    --bg-subtle: #162436;
+    --border-hairline: #233447;
+    --ink-primary: #f1f5f9;
+    --ink-secondary: #94a3b8;
+    --accent-seismic: #2dd4bf;
+    --accent-seismic-hover: #14b8a6;
+  }
+
+  html {
+    font-family: "Public Sans", "Vazirmatn", Tahoma, system-ui, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+  }
+
+  html[lang="fa"] {
+    font-family: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Plus Jakarta Sans", "Vazirmatn", system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  html[lang="fa"] h1,
+  html[lang="fa"] h2,
+  html[lang="fa"] h3,
+  html[lang="fa"] .font-display {
+    font-family: "Vazirmatn", "Plus Jakarta Sans", Tahoma, sans-serif;
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-clean {
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+  @page {
+    margin: 12mm;
+  }
+}
